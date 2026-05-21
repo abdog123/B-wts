@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>B WTS | منصة تأجير واتساب</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- ========== شاشة تسجيل الدخول ========== -->
+    <div id="authPage" class="container">
+        <div class="logo">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <h1>B WTS</h1>
+        <p class="subtitle">منصة تأجير أرقام واتساب الاحترافية</p>
+        
+        <div id="loginSection">
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="loginPhone" placeholder="رقم الهاتف">
+            </div>
+            <div class="input-group">
+                <div class="password-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="كلمة المرور">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword')"></i>
+                </div>
+            </div>
+            <button onclick="login()">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+            <div class="switch">
+                ليس لديك حساب؟ <a href="#" onclick="showRegisterPanel()">إنشاء حساب جديد</a>
+            </div>
+        </div>
+        
+        <div id="registerSection" style="display:none">
+            <div class="input-group">
+                <i class="fas fa-phone"></i>
+                <input type="tel" id="regPhone" placeholder="رقم الهاتف">
+            </div>
+            <div class="input-group">
+                <div class="password-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="كلمة المرور">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('regPassword')"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <div class="password-wrapper">
+                    <i class="fas fa-check-circle"></i>
+                    <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور">
+                    <i class="fas fa-eye toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                </div>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-gift"></i>
+                <input type="text" id="referralInput" placeholder="كود الدعوة (اختياري)">
+            </div>
+            <button onclick="register()">
+                <i class="fas fa-user-plus"></i> إنشاء حساب
+            </button>
+            <div class="switch">
+                لديك حساب؟ <a href="#" onclick="showLoginPanel()">تسجيل الدخول</a>
+            </div>
+        </div>
+        
+        <div id="message" class="message"></div>
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>جاري المعالجة...</p>
+        </div>
+    </div>
+
+    <!-- ========== الصفحة الرئيسية ========== -->
+    <div id="dashboardPage" style="display:none">
+        <div class="dashboard">
+            <div class="header">
+                <div class="logo-small">
+                    <i class="fab fa-whatsapp"></i> B WTS
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="showNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge" style="display:none">0</span>
+                    </button>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> خروج
+                    </button>
+                </div>
+            </div>
+            
+            <div class="balance-card">
+                <div class="balance-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="balance-label">الرصيد الحالي</div>
+                <div class="balance-value" id="userBalance">0</div>
+                <div class="balance-currency">جنيه مصري</div>
+            </div>
+            
+            <div class="rental-card" id="rentalCard">
+                <div class="rental-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="rental-title">تأجير واتساب</div>
+                <div class="rental-price">
+                    <span class="price-value" id="rentalPrice">50</span>
+                    <span class="price-currency">جنيه</span>
+                </div>
+                <div class="rental-status" id="rentalStatus">
+                    <span class="status-dot available"></span> متوفر
+                </div>
+                <button class="rental-btn" id="rentalBtn" onclick="openRentalModal()">
+                    <i class="fas fa-play"></i> بدء التأجير
+                </button>
+                <div class="rental-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span>سيتم إرسال طلبك للأدمن</span>
+                </div>
+            </div>
+            
+            <div class="actions-grid">
+                <div class="action-card" onclick="openWithdrawModal()">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>سحب</span>
+                </div>
+                <div class="action-card" onclick="showHistory()">
+                    <i class="fas fa-list-ul"></i>
+                    <span>السجلات</span>
+                </div>
+                <div class="action-card" onclick="showReferrals()">
+                    <i class="fas fa-users"></i>
+                    <span>الدعوات</span>
+                </div>
+                <div class="action-card" onclick="showSupport()">
+                    <i class="fas fa-headset"></i>
+                    <span>الدعم</span>
+                </div>
+            </div>
+            
+            <div class="recent-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-clock"></i> آخر العمليات</h3>
+                    <a href="#" onclick="showHistory()">عرض الكل <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div id="recentActivities" class="recent-list">
+                    <div class="recent-placeholder">لا توجد عمليات حديثة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== النوافذ المنبثقة ========== -->
+    
+    <!-- نافذة إدخال رقم الواتساب -->
+    <div id="whatsappModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3><i class="fab fa-whatsapp"></i> تأجير واتساب</h3>
+                <span class="close" onclick="closeModal('whatsappModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <span>سعر التأجير: <strong id="rentalPriceDisplay">50</strong> جنيه</span>
+                </div>
+                <div class="input-group">
+                    <i class="fab fa-whatsapp"></i>
+                    <input type="tel" id="whatsappNumber" placeholder="رقم واتساب المراد تأجيره">
+                </div>
+                <button class="confirm-btn" onclick="requestRental()">
+                    <i class="fas fa-paper-plane"></i> إرسال الطلب
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة السحب -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-money-bill-wave"></i> سحب الأرباح</h3>
+                <span class="close" onclick="closeModal('withdrawModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <span>الحد الأدنى للسحب: 50 جنيه + 10 جنيه رسوم</span>
+                </div>
+                <div class="amount-buttons">
+                    <button class="amount" onclick="setAmount(50)">50</button>
+                    <button class="amount" onclick="setAmount(100)">100</button>
+                    <button class="amount" onclick="setAmount(150)">150</button>
+                    <button class="amount" onclick="setAmount(200)">200</button>
+                    <button class="amount" onclick="setAmount(300)">300</button>
+                    <button class="amount" onclick="setAmount(500)">500</button>
+                    <button class="amount" onclick="setAmount(1000)">1000</button>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-qrcode"></i>
+                    <input type="text" id="walletNumber" placeholder="رقم المحفظة">
+                </div>
+                <div class="withdraw-summary">
+                    <span>المبلغ المختار:</span>
+                    <strong id="selectedAmountDisplay">50</strong>
+                    <span>جنيه + 10 جنيه =</span>
+                    <strong id="totalAmountDisplay">60</strong>
+                    <span>جنيه</span>
+                </div>
+                <button class="confirm-btn" onclick="submitWithdraw()">
+                    <i class="fas fa-check"></i> تأكيد السحب
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة السجلات -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3><i class="fas fa-list-ul"></i> سجلاتي</h3>
+                <span class="close" onclick="closeModal('historyModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('rentals')">
+                        <i class="fas fa-exchange-alt"></i> التأجير
+                    </button>
+                    <button class="tab" onclick="showTab('withdrawals')">
+                        <i class="fas fa-money-bill-wave"></i> السحب
+                    </button>
+                </div>
+                <div id="rentalsList" class="history-list"></div>
+                <div id="withdrawalsList" class="history-list" style="display:none"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الدعوات -->
+    <div id="referralModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-users"></i> نظام الدعوات</h3>
+                <span class="close" onclick="closeModal('referralModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="referral-code-box">
+                    <i class="fas fa-gift"></i>
+                    <p>كود الدعوة الخاص بك</p>
+                    <strong id="myReferralCode">-</strong>
+                    <button class="copy-btn" onclick="copyReferralCode()">
+                        <i class="fas fa-copy"></i> نسخ
+                    </button>
+                </div>
+                <div class="referral-stats">
+                    <div class="stat">
+                        <i class="fas fa-user-friends"></i>
+                        <span>الأصدقاء المدعوين</span>
+                        <strong id="referralCount">0</strong>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-chart-line"></i>
+                        <span>أرباح الدعوات</span>
+                        <strong id="referralEarnings">0</strong>
+                        <span>جنيه</span>
+                    </div>
+                </div>
+                <div class="referral-info">
+                    <i class="fas fa-info-circle"></i>
+                    <p>لك <strong>10 جنيه</strong> عن كل صديق يسجل بكودك<br>و<strong>2%</strong> من أرباح تأجيراته</p>
+                </div>
+                <div id="referralsList" class="referrals-list"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الدعم -->
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-headset"></i> الدعم الفني</h3>
+                <span class="close" onclick="closeModal('supportModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="support-options">
+                    <div class="support-card" onclick="showFAQ()">
+                        <i class="fas fa-question-circle"></i>
+                        <span>الأسئلة الشائعة</span>
+                    </div>
+                </div>
+                <div class="faq-section" id="faqSection" style="display:none">
+                    <div class="faq-item">
+                        <div class="faq-question">كيف يمكنني تأجير واتساب؟</div>
+                        <div class="faq-answer">اضغط على زر "بدء التأجير" وأدخل رقم الواتساب المطلوب</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">كم تستغرق عملية التأجير؟</div>
+                        <div class="faq-answer">يتم التفعيل بعد تأكيد الأدمن للعملية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة الإشعارات -->
+    <div id="notificationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                <span class="close" onclick="closeModal('notificationModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList" class="notifications-list">
+                    <div class="notification-empty">لا توجد إشعارات جديدة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- شاشة انتظار التأجير -->
+    <div id="rentalLoadingScreen" class="modal" style="display:none">
+        <div class="modal-content loading-screen-content">
+            <div class="loading-animation">
+                <div class="spinner-large"></div>
+            </div>
+            <h3><i class="fab fa-whatsapp"></i> جاري معالجة طلبك</h3>
+            <div class="admin-code-box">
+                <p id="waitingText">جاري إرسال الكود...</p>
+                <strong id="rentalCodeDisplay">-</strong>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">في انتظار تأكيد الأدمن...</div>
+            </div>
+            <button class="cancel-btn" onclick="cancelRental()">
+                <i class="fas fa-times"></i> إلغاء الطلب
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content" style="max-width: 350px; text-align: center;">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> تأكيد</h3>
+                <span class="close" onclick="closeModal('confirmModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">هل أنت متأكد؟</p>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button class="confirm-btn" onclick="confirmAction(true)" style="flex:1">نعم</button>
+                    <button class="cancel-btn-modal" onclick="confirmAction(false)" style="flex:1">لا</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
